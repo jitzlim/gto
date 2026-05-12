@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import {
   equity,
   heroBest as calcHeroBest,
@@ -638,9 +638,6 @@ export function GTOTrainer({
   const [showHistory, setShowHistory] = useState(false);
 
   useEffect(() => {
-    setEq(null);
-    setDecision(null);
-    setFeedback(null);
     const timer = setTimeout(() => {
       const e = equity(scenario.hero, scenario.board, 700);
       const d = gtoDecision({
@@ -657,12 +654,18 @@ export function GTOTrainer({
   }, [scenarioId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const newHand = useCallback((diff: Street = difficulty) => {
+    setEq(null);
+    setDecision(null);
+    setFeedback(null);
     setScenario(randomScenario(diff));
     setScenarioId(id => id + 1);
   }, [difficulty]);
 
   const changeDifficulty = (d: Street) => {
     setDifficulty(d);
+    setEq(null);
+    setDecision(null);
+    setFeedback(null);
     setScenario(randomScenario(d));
     setScenarioId(id => id + 1);
   };
@@ -721,7 +724,7 @@ export function GTOTrainer({
 
   const eqDisplay = eq !== null ? Math.round(eq * 100) : "--";
   const oddsDisplay = Math.round(scenario.potOdds * 100);
-  const heroBestStr = useMemo(() => calcHeroBest(scenario.hero, scenario.board), [scenarioId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const heroBestStr = useMemo(() => calcHeroBest(scenario.hero, scenario.board), [scenario.board, scenario.hero]);
 
   const layoutProps: LayoutProps = {
     scenario, eqDisplay, oddsDisplay, feedback, stats, difficulty,

@@ -38,6 +38,8 @@
   --toxic-green: #85fe3c;
   --cyber-pink: #ff2ca8;
   --floor: #0e0e0e;
+  --gto-page-paper: #f0eee7;
+  --gto-page-ink: #1a1a1a;
 }
 
 @theme inline {
@@ -74,11 +76,24 @@
 
 body {
   background:
-    radial-gradient(circle at 18% 12%, rgb(122 242 48 / 0.14), transparent 30%),
-    radial-gradient(circle at 82% 82%, rgb(255 44 168 / 0.12), transparent 26%),
-    var(--floor);
-  color: var(--on-background);
+    radial-gradient(circle at 50% 0%, rgb(255 255 255 / 0.55), transparent 38%),
+    linear-gradient(rgb(26 26 26 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(26 26 26 / 0.035) 1px, transparent 1px),
+    var(--gto-page-paper);
+  background-size: auto, 24px 24px, 24px 24px, auto;
+  color: var(--gto-page-ink);
   font-family: var(--font-inter), sans-serif;
+}
+
+.gto-page-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 40px);
+}
+
+.gto-page-shell .gto-panel-classic {
+  width: min(1040px, 100%);
 }
 
 h1,

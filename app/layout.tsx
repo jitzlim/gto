@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
-import { AppShell } from "@/components/app-shell";
-import { TiltLockProvider } from "@/providers/tilt-lock-provider";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -21,8 +19,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Poker Trainer | High-Speed Lab",
-  description: "Minimalist poker drill engine.",
+  title: "GTO Trainer",
+  description: "Minimalist poker math trainer.",
 };
 
 export default function RootLayout({
@@ -35,11 +33,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full bg-background text-on-background antialiased">
-        <TiltLockProvider>
-          <AppShell>{children}</AppShell>
-        </TiltLockProvider>
-      </body>
+      <body className="min-h-full antialiased">{children}</body>
     </html>
   );
 }
